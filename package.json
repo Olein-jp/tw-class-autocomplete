@@ -1,0 +1,17 @@
+{
+  "name": "tw-class-autocomplete",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "tw:dict": "node scripts/generate-tailwind-dict.mjs --cwd . --css assets/tailwind/input.css --out build/tailwind-classes.js",
+    "build:editor": "wp-scripts build src/editor.js --output-path=build",
+    "build": "npm run build:editor && npm run tw:dict",
+    "start": "npm run tw:dict && wp-scripts start src/editor.js --output-path=build"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.1.18",
+    "@wordpress/scripts": "^30.0.0",
+    "tailwindcss": "^4.1.18"
+  }
+}
